@@ -21,7 +21,7 @@ The results are visualized in an interactive web application built with React an
 | Median vegetation change | +0.020 (approximately stable) |
 | Areas of significant vegetation loss | -0.082 NDVI |
 
-The temperature increase was consistent across the entire city — every part of the Orlando metro area warmed by at least 2°C, with the greatest increases concentrated in the northwest corridor around Apopka, Zellwood, and Tangerine where suburban development expanded most aggressively during the study period.
+The temperature increase was consistent across the entire city — every part of the Orlando metro area warmed by at least 2°C, with the greatest increases concentrated in the northwest corridor around Apopka, Zellwood, and Tangerine, places where suburban development expanded the most during the study period.
 
 Notably, median vegetation coverage remained approximately stable despite the dramatic temperature increase. This suggests that the *type* of land cover matters more than the *amount* — replacing natural wetlands and forest with manicured lawns and impervious surfaces drives urban heat even when overall greenery metrics appear unchanged.
 
@@ -43,9 +43,9 @@ Notably, median vegetation coverage remained approximately stable despite the dr
 6. **Export** — exported results as GeoTIFF files at native 30m resolution in EPSG:4326
 
 ### Data Challenges
-- **Limited clean imagery for early 2000s:** Florida's persistent summer cloud cover made finding low-cloud images difficult. The original plan to use 2000 as the baseline year was abandoned after finding only 2 usable summer images with up to 18% cloud cover, which produced unreliable temperature values. 2002 was selected as the baseline year with 7 clean images available across the full calendar year.
+- **Limited clean imagery for early 2000s:** Florida's summer cloud cover made finding low-cloud images difficult. The original plan to use 2000 as the baseline year was abandoned after finding only 2 usable summer images with up to 18% cloud cover, which produced unreliable temperature values. 2002 was selected as the baseline year with 7 clean images available across the full calendar year.
 - **Landsat 7 SLC failure:** In May 2003, a hardware failure on Landsat 7 caused permanent striped data gaps in all subsequent images. Using 2002 data avoids this issue entirely.
-- **Inter-sensor calibration:** Comparing Landsat 7 (2002) to Landsat 8 (2023) introduces minor inter-sensor differences. NASA's Level-2 surface reflectance products apply cross-calibration corrections to mitigate this.
+
 
 ---
 
@@ -53,17 +53,20 @@ Notably, median vegetation coverage remained approximately stable despite the dr
 
 ```
 urban-heat-island/
-├── urban-heat-island-detection.ipynb   # Google Colab data pipeline
 ├── urban-heat-island/                  # Vite + React web application
 │   ├── public/
 │   │   └── data/                       # GeoTIFF files (not tracked in git)
 │   ├── src/
 │   │   └── App.jsx                     # Main application component
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── LICENSE
 │   ├── package.json
+│   ├── package-lock.json
 │   └── vite.config.js
-├── DEVLOG.md                           # Full technical development log
-├── README.md                           # This file
-└── LICENSE
+├── urban-heat-island-detection.ipynb   # Google Colab data pipeline
+└── README.md                           # This file
 ```
 
 ---
